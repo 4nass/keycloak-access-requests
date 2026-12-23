@@ -8,9 +8,9 @@ It is delivered as one JAR containing the server provider, database migrations, 
 
 | Extension | Keycloak runtime matrix | Build baseline | Runtime validation |
 | --- | --- | --- | --- |
-| `1.0.2` | `26.7.0–26.7.5`, `26.8.0–26.8.2` | `26.8.2` | Verified |
+| `1.0.3` | `26.7.0–26.7.5`, `26.8.0–26.8.4` | `26.8.4` | [Release checks](https://github.com/4nass/keycloak-access-requests/actions/workflows/ci.yml) |
 
-The extension is built against Keycloak 26.8.2 and validated on every runtime listed above. Keycloak 26.5.x and 26.6.x are not supported.
+The 1.0.3 release requires successful integration and console browser tests for every runtime in the table. Keycloak 26.5.x and 26.6.x are not supported.
 
 ## Quick start
 

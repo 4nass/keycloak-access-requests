@@ -1,35 +1,20 @@
 name: Console E2E
 
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'src/**'
-      - 'themes/access-requests-ui/**'
-      - '*.xml'
-      - 'pom.xml'
-      - '.github/workflows/account-console-e2e.yml'
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch:
+  workflow_call:
+    inputs:
+      keycloak:
+        type: string
+        required: true
 
 permissions:
   contents: read
 
-concurrency:
-  group: account-console-e2e-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   account-console-e2e:
-    name: Keycloak ${{ matrix.keycloak }} Console E2E
+    name: Keycloak ${{ inputs.keycloak }} Console E2E
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        keycloak: ['26.7.0', '26.7.1', '26.7.2', '26.7.3', '26.7.4', '26.7.5', '26.8.0', '26.8.1', '26.8.2']
-
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,8 +26,13 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Package provider JAR and console themes
-        run: mvn --batch-mode --no-transfer-progress clean package -DskipTests
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-assets
+          path: target
+      - run: cd target && sha256sum -c SHA256SUMS
+      - name: Install browser test dependencies
+        run: mvn --batch-mode --no-transfer-progress frontend:install-node-and-pnpm@install-node-and-pnpm frontend:pnpm@install-console-theme-dependencies
 
       - name: Install Playwright browsers
         working-directory: themes/access-requests-ui
@@ -53,7 +43,7 @@ jobs:
       - name: Start Keycloak with the packaged provider
         working-directory: themes/access-requests-ui
         env:
-          KEYCLOAK_VERSION: ${{ matrix.keycloak }}
+          KEYCLOAK_VERSION: ${{ inputs.keycloak }}
         run: |
           nohup "${GITHUB_WORKSPACE}/target/frontend/node/node" ./scripts/start-account-keycloak.js > "${GITHUB_WORKSPACE}/target/keycloak-e2e.log" 2>&1 &
 
@@ -70,8 +60,8 @@ jobs:
 
       - name: Select the packaged console themes
         run: |
-          themes/access-requests-ui/server/${{ matrix.keycloak }}/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password admin
-          themes/access-requests-ui/server/${{ matrix.keycloak }}/bin/kcadm.sh update realms/master -s accountTheme=access-requests -s adminTheme=access-requests
+          themes/access-requests-ui/server/${{ inputs.keycloak }}/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password admin
+          themes/access-requests-ui/server/${{ inputs.keycloak }}/bin/kcadm.sh update realms/master -s accountTheme=access-requests -s adminTheme=access-requests
 
       - name: Run console browser tests through Maven
         env:
@@ -80,13 +70,13 @@ jobs:
           KEYCLOAK_ADMIN_CONSOLE_URL: http://localhost:8080/admin/master/console/
           KEYCLOAK_TEST_USERNAME: admin
           KEYCLOAK_TEST_PASSWORD: admin
-        run: mvn --batch-mode --no-transfer-progress verify -Pplaywright-e2e -DskipITs
+        run: mvn --batch-mode --no-transfer-progress -Pplaywright-e2e frontend:pnpm@run-packaged-console-playwright-tests
 
       - name: Upload E2E diagnostics
         if: ${{ always() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: account-console-e2e-diagnostics-${{ matrix.keycloak }}
+          name: account-console-e2e-diagnostics-${{ inputs.keycloak }}
           path: |
             target/keycloak-e2e.log
             themes/access-requests-ui/playwright-report/

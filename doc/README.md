@@ -21,6 +21,6 @@ This documentation describes the behavior that is implemented in the current pro
 
 ## Compatibility policy
 
-Extension `1.0.2` is built against Keycloak 26.8.2 and passed both CI matrices across every runtime in the [compatibility table](../README.md#compatibility). Extension versions are independent of Keycloak versions, and the build baseline is pinned rather than floated automatically. Before declaring support for a future artifact, run the complete suite against every claimed runtime without changing its build baseline.
+Extension `1.0.3` builds against Keycloak 26.8.4. Release validation requires both CI matrices to pass for every runtime in the [compatibility table](../README.md#compatibility). Extension versions are independent of Keycloak versions, and the build baseline is pinned rather than floated automatically.
 
 Keycloak 26.5.x and 26.6.x are not supported.

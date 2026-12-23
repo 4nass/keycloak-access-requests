@@ -2,12 +2,12 @@
 
 ## Requirements
 
-- Keycloak 26.7.0 through 26.7.5 or 26.8.0 through 26.8.2 for extension `1.0.2`;
+- Keycloak 26.7.0 through 26.7.5 or 26.8.0 through 26.8.4 for extension `1.0.3`;
 - Java 21;
 - a supported Keycloak database. The provider stores its data in the same database as Keycloak;
 - Maven 3.9 or newer when building from source.
 
-Extension `1.0.2` is built against Keycloak 26.8.2. Its complete runtime matrix, including the Keycloak integration and console browser suites, passed both CI workflows.
+Extension `1.0.3` is built against Keycloak 26.8.4. Use the JAR attached to the GitHub release to deploy the same binary that passed the compatibility matrix.
 
 Use only a Keycloak runtime listed for the exact extension build in the [compatibility table](../README.md#compatibility). Keycloak 26.5.x and 26.6.x are not supported.
 
@@ -55,12 +55,12 @@ The bundle contains the complete `access-requests` e-mail theme and a README exp
 Build the provider first, then add it during the Keycloak image build. This makes the provider part of the optimized image rather than copying it into a running container.
 
 ```dockerfile
-FROM quay.io/keycloak/keycloak:26.8.2 AS builder
+FROM quay.io/keycloak/keycloak:26.8.4 AS builder
 
 COPY target/keycloak-access-requests.jar /opt/keycloak/providers/
 RUN /opt/keycloak/bin/kc.sh build
 
-FROM quay.io/keycloak/keycloak:26.8.2
+FROM quay.io/keycloak/keycloak:26.8.4
 
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]

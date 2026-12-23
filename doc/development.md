@@ -6,13 +6,13 @@
 | --- | --- |
 | Java | 21 |
 | Maven | 3.9 or newer |
-| Keycloak build baseline | 26.8.2 |
-| Keycloak compatibility test matrix | 26.7.0–26.7.5 and 26.8.0–26.8.2 |
-| Quarkus BOM | 3.40.1.1 |
+| Keycloak build baseline | 26.8.4 |
+| Keycloak compatibility test matrix | 26.7.0–26.7.5 and 26.8.0–26.8.4 |
+| Quarkus BOM | 3.40.2 |
 | Node.js | 24.18.1, provisioned by Maven |
 | pnpm | 11.18.0, provisioned by Maven |
 
-The `1.0.2` runtime matrix passed both CI workflows, including integration and packaged console browser tests on all nine runtimes.
+Release validation covers integration and packaged console browser tests on all eleven runtimes.
 
 Each Maven build removes the previously copied Account/Admin assets from `target/classes` before copying the current Vite output. This prevents stale chunks from being included after an incremental build or a Keycloak UI upgrade. `AccessRequestPackagedThemeIT` checks that the packaged assets exactly match both current Vite distributions.
 
@@ -72,10 +72,10 @@ The UI tests cover success paths and failures such as `401`, `403`, `409`, netwo
 
 ## Continuous integration
 
-Two GitHub Actions workflows protect `main` and pull requests:
+GitHub Actions builds one provider JAR for both compatibility suites.
 
-- **Build and tests** runs `mvn clean verify` against Keycloak 26.7.0–26.7.5 and 26.8.0–26.8.2 in separate jobs, always compiling against 26.8.2 and uploading the provider JAR from each job.
-- **Console E2E** packages the 26.8.2-based JAR, starts each Keycloak runtime, selects both packaged themes, and runs Playwright in Chromium and Firefox.
+- **Build and tests** runs unit tests and packages the JAR once on 26.8.4. Each integration job downloads that JAR, checks its SHA-256 digest and runs Failsafe on its assigned runtime.
+- **Console E2E** downloads the same JAR, verifies its digest, starts each Keycloak runtime, selects both packaged themes, and runs Playwright in Chromium and Firefox.
 
 The workflows run when relevant source, theme, Maven, or workflow files change. CodeQL and Dependabot run independently.
 
@@ -105,6 +105,6 @@ Never state compatibility with a new Keycloak patch or minor release merely beca
 
 Update the Maven project and UI package versions to the release version, run the full verification
 workflow, and create a matching version tag such as `v1.0.0`. The Release
-workflow checks that the tag matches the Maven version, runs `mvn clean verify`,
+workflow checks the tag against the Maven version, retrieves the artifacts from the successful CI run for that commit on `main`, verifies their checksums,
 and publishes both `keycloak-access-requests.jar` and
 `keycloak-access-requests-email-theme.zip` as GitHub Release assets.

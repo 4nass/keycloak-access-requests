@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@keycloak/keycloak-account-ui':
-        specifier: 26.8.2
-        version: 26.8.2(typescript@7.0.2)
+        specifier: 26.8.4
+        version: 26.8.4(typescript@7.0.2)
       '@keycloak/keycloak-admin-ui':
-        specifier: 26.8.2
-        version: 26.8.2(@babel/runtime@7.29.7)(@types/react@18.3.31)(typescript@7.0.2)
+        specifier: 26.8.4
+        version: 26.8.4(@babel/runtime@7.29.7)(@types/react@18.3.31)(typescript@7.0.2)
       '@keycloak/keycloak-ui-shared':
-        specifier: 26.8.2
-        version: 26.8.2(typescript@7.0.2)
+        specifier: 26.8.4
+        version: 26.8.4(typescript@7.0.2)
       '@patternfly/patternfly':
         specifier: 5.4.2
         version: 5.4.2
@@ -325,18 +325,18 @@ packages:
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
 
-  '@keycloak/keycloak-account-ui@26.8.2':
-    resolution: {integrity: sha512-EDswGYQFBbd4zRCQutMhUhHhhFXbwMFoNdvDKO15NlrQPC8fmBGOwDLwAahDo7QjxgXb6XByTtzz2sLhjeByXw==}
+  '@keycloak/keycloak-account-ui@26.8.4':
+    resolution: {integrity: sha512-Mn766ls8LOlipeE6Bs+ksP3+f/JjKHahYlfhbdLJQVqHRUvVvPkzv1WXFL4CX2WC6+4e1OxXZRXy471W0RwJYQ==}
 
-  '@keycloak/keycloak-admin-client@26.8.2':
-    resolution: {integrity: sha512-+DCQwK0u4owm3aKg5tSVJPrw96lIJFT+EJ613FKu6g0KldkrCF2eCL3x4jpmcxe/+lbyitzUGxXkQO9YZ9vQSQ==}
+  '@keycloak/keycloak-admin-client@26.8.4':
+    resolution: {integrity: sha512-tECyUHJYGCC4erbRC1ilWyPV4bXDriUMF/yaMM3b8OBuupE2wKXxmgTFvyQiQGtcG3VubXo+rekHRHgjzwLDeg==}
     engines: {node: '>=18'}
 
-  '@keycloak/keycloak-admin-ui@26.8.2':
-    resolution: {integrity: sha512-Hp++d5q1CA2H5RGQ3txjsHZZFDRoKghLYOS6CIoZ3hD0e57tzkTP59dTiocr6DW8zXhrWVJTKFOgmrIxZcK7fg==}
+  '@keycloak/keycloak-admin-ui@26.8.4':
+    resolution: {integrity: sha512-O9ePvVrgsXfYz3yTmpKwI1CiK0BUeCLOYrhfBOPkoIy97gyyl46JZj76+E1deAizJ8m7bS6P980B5b0j9xUUrw==}
 
-  '@keycloak/keycloak-ui-shared@26.8.2':
-    resolution: {integrity: sha512-RmU7km2CP7xAi1ESmgmZGKYIVGY9PwHv5d3DpgUNxMUggwvdJ1TB0nLP71CCUUGNzAOcPyJJGNVXn3rE8Gs3lw==}
+  '@keycloak/keycloak-ui-shared@26.8.4':
+    resolution: {integrity: sha512-ex+6NFijgZZnLg0gGigTyRqSTpR/io9yejv0bQ6lz4q/b+IqFt5TdFjrzv7D7Qilbp/FJED3SonB/TwEHcwdOA==}
 
   '@microsoft/kiota-abstractions@1.0.0-preview.103':
     resolution: {integrity: sha512-om7nKH8nWyEAQ0lgbIdKdrkmznhkdDJdliCnAIo31X/hlUah1aBzvfUx+pbyp67Q040yLK+2J6P7AnvGSoN/qQ==}
@@ -2129,9 +2129,9 @@ snapshots:
 
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
-  '@keycloak/keycloak-account-ui@26.8.2(typescript@7.0.2)':
+  '@keycloak/keycloak-account-ui@26.8.4(typescript@7.0.2)':
     dependencies:
-      '@keycloak/keycloak-ui-shared': 26.8.2(typescript@7.0.2)
+      '@keycloak/keycloak-ui-shared': 26.8.4(typescript@7.0.2)
       '@patternfly/patternfly': 5.4.2
       '@patternfly/react-core': 5.4.14(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@patternfly/react-icons': 5.4.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -2149,7 +2149,7 @@ snapshots:
       - react-native
       - typescript
 
-  '@keycloak/keycloak-admin-client@26.8.2':
+  '@keycloak/keycloak-admin-client@26.8.4':
     dependencies:
       '@microsoft/kiota-abstractions': 1.0.0-preview.103
       '@microsoft/kiota-http-fetchlibrary': 1.0.0-preview.103
@@ -2160,11 +2160,11 @@ snapshots:
       camelize-ts: 3.0.0
       url-template: 3.1.1
 
-  '@keycloak/keycloak-admin-ui@26.8.2(@babel/runtime@7.29.7)(@types/react@18.3.31)(typescript@7.0.2)':
+  '@keycloak/keycloak-admin-ui@26.8.4(@babel/runtime@7.29.7)(@types/react@18.3.31)(typescript@7.0.2)':
     dependencies:
       '@dagrejs/dagre': 1.1.8
-      '@keycloak/keycloak-admin-client': 26.8.2
-      '@keycloak/keycloak-ui-shared': 26.8.2(typescript@7.0.2)
+      '@keycloak/keycloak-admin-client': 26.8.4
+      '@keycloak/keycloak-ui-shared': 26.8.4(typescript@7.0.2)
       '@patternfly/patternfly': 5.4.2
       '@patternfly/react-core': 5.4.14(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@patternfly/react-icons': 5.4.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -2193,9 +2193,9 @@ snapshots:
       - react-native
       - typescript
 
-  '@keycloak/keycloak-ui-shared@26.8.2(typescript@7.0.2)':
+  '@keycloak/keycloak-ui-shared@26.8.4(typescript@7.0.2)':
     dependencies:
-      '@keycloak/keycloak-admin-client': 26.8.2
+      '@keycloak/keycloak-admin-client': 26.8.4
       '@patternfly/react-core': 5.4.14(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@patternfly/react-icons': 5.4.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@patternfly/react-styles': 5.4.1
