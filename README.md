@@ -8,9 +8,9 @@ It is delivered as one JAR containing the server provider, database migrations, 
 
 | Extension | Keycloak runtime matrix | Build baseline | Runtime validation |
 | --- | --- | --- | --- |
-| `1.0.3` | `26.7.0–26.7.5`, `26.8.0–26.8.4` | `26.8.4` | [Release checks](https://github.com/4nass/keycloak-access-requests/actions/workflows/ci.yml) |
+| `1.0.3` | `26.7.0–26.7.5`, `26.8.0–26.8.4` | `26.8.4` | [Verified on all 11 versions](https://github.com/4nass/keycloak-access-requests/actions/runs/51333232415) |
 
-The 1.0.3 release requires successful integration and console browser tests for every runtime in the table. Keycloak 26.5.x and 26.6.x are not supported.
+The released JAR passed integration and console browser tests on each listed Keycloak version. Keycloak 26.5.x and 26.6.x are not supported.
 
 ## Quick start
 
